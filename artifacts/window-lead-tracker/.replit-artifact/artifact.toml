@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "window-lead-tracker"
+description = "WindowWorks — Lead & Job Tracker, a sales demo for NorthStar Windows."
+version = "1.0.0"
+id = "artifacts/window-lead-tracker"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18831
+
+[services.development]
+run = "pnpm --filter @workspace/window-lead-tracker run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/window-lead-tracker", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/window-lead-tracker/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18831"
+BASE_PATH = "/"

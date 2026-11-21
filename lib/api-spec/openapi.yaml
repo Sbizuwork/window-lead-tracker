@@ -1,0 +1,172 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /window-tracker:
+    get:
+      operationId: getTracker
+      responses:
+        "200":
+          $ref: "#/components/responses/Tracker"
+  /window-tracker/leads:
+    post:
+      operationId: createLead
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LeadInput" }
+      responses:
+        "200":
+          $ref: "#/components/responses/Tracker"
+  /window-tracker/leads/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    put:
+      operationId: updateLead
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LeadUpdate" }
+      responses:
+        "200":
+          $ref: "#/components/responses/Tracker"
+  /window-tracker/jobs/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    put:
+      operationId: updateJob
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/JobInput" }
+      responses:
+        "200":
+          $ref: "#/components/responses/Tracker"
+  /window-tracker/reset:
+    post:
+      operationId: resetTracker
+      responses:
+        "200":
+          $ref: "#/components/responses/Tracker"
+components:
+  responses:
+    Tracker:
+      description: Current leads, jobs, and live dashboard totals
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Tracker" }
+  schemas:
+    LeadStage:
+      type: string
+      enum: [New Lead, Contacted, Estimate Scheduled, Estimate Sent, Won, Lost]
+    WindowJobType:
+      type: string
+      enum: [Full replacement, Partial replacement, New construction, Repair, Storm damage]
+    LeadSource:
+      type: string
+      enum: [Google, Referral, Facebook, Door knock, Website]
+    LeadInput:
+      type: object
+      required: [name, phone, email, address, jobType, windows, estimatedValue, source, notes]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 120 }
+        phone: { type: string, minLength: 1, maxLength: 40 }
+        email: { type: string, maxLength: 254 }
+        address: { type: string, minLength: 1, maxLength: 240 }
+        jobType: { $ref: "#/components/schemas/WindowJobType" }
+        windows: { type: integer, minimum: 1, maximum: 10000 }
+        estimatedValue: { type: number, minimum: 0, maximum: 1000000000 }
+        source: { $ref: "#/components/schemas/LeadSource" }
+        notes: { type: string, maxLength: 5000 }
+    LeadUpdate:
+      allOf:
+        - $ref: "#/components/schemas/LeadInput"
+        - type: object
+          required: [stage]
+          properties:
+            stage: { $ref: "#/components/schemas/LeadStage" }
+    Lead:
+      allOf:
+        - $ref: "#/components/schemas/LeadUpdate"
+        - type: object
+          required: [id, createdAt, daysSinceCreated, followUp]
+          properties:
+            id: { type: string }
+            createdAt: { type: string }
+            daysSinceCreated: { type: integer }
+            followUp: { type: boolean }
+    JobStatus:
+      type: string
+      enum: [Scheduled, In Progress, Completed, Invoiced, Paid]
+    Crew:
+      type: string
+      enum: [Crew A, Crew B]
+    JobInput:
+      type: object
+      required: [installDate, crew, status]
+      properties:
+        installDate: { type: string, description: YYYY-MM-DD or empty for not set }
+        crew: { type: string, enum: ["", Crew A, Crew B] }
+        status: { $ref: "#/components/schemas/JobStatus" }
+    Job:
+      allOf:
+        - $ref: "#/components/schemas/JobInput"
+        - type: object
+          required: [id, leadId, name, address, windows, jobType, value]
+          properties:
+            id: { type: string }
+            leadId: { type: string }
+            name: { type: string }
+            address: { type: string }
+            windows: { type: integer }
+            jobType: { $ref: "#/components/schemas/WindowJobType" }
+            value: { type: number }
+    TrackerStats:
+      type: object
+      required: [newLeadsThisWeek, estimatesScheduled, jobsInProgress, pipelineValue, wonThisMonth]
+      properties:
+        newLeadsThisWeek: { type: integer }
+        estimatesScheduled: { type: integer }
+        jobsInProgress: { type: integer }
+        pipelineValue: { type: number }
+        wonThisMonth: { type: number }
+    Tracker:
+      type: object
+      required: [leads, jobs, stats]
+      properties:
+        leads: { type: array, items: { $ref: "#/components/schemas/Lead" } }
+        jobs: { type: array, items: { $ref: "#/components/schemas/Job" } }
+        stats: { $ref: "#/components/schemas/TrackerStats" }
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
