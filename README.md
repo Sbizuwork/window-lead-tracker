@@ -7,6 +7,7 @@ WindowWorks is a lightweight lead and job tracking system built for window repla
 - **Pipeline board** with six stages: New Lead, Contacted, Estimate Scheduled, Estimate Sent, Won, and Lost.
 - **Lead cards** show job type, window count, estimated value, source, and age, so the most important details are visible at a glance.
 - **Automatic "Follow up!" flags** on new leads older than 2 days, so no inquiry sits untouched for too long.
+- **Text and email follow-up reminders:** use **Remind** on a lead card to open a prefilled text or email in your messaging or mail app. You review and send it yourself; nothing is sent automatically.
 - **Add/edit lead form** for capturing a new inquiry or updating an existing lead's details and stage.
 - **Won leads become jobs:** moving a lead to Won creates an install job.
 - **Jobs** track install date, crew, and status (Scheduled, In Progress, Completed, Invoiced, Paid).
@@ -26,7 +27,6 @@ The app ships with fictional sample data (12 Twin Cities leads, 4 jobs) for demo
 
 ## Roadmap
 
-- Text/email follow-up reminders
 - Estimate PDF generator
 - Calendar view for installs
 - Crew schedule view

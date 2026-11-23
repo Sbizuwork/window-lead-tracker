@@ -35,6 +35,7 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { useToast } from '@/hooks/use-toast';
+import { LeadReminder } from '@/components/lead-reminder';
 import {
   AlertTriangle,
   CalendarDays,
@@ -652,16 +653,19 @@ function Stat({ icon, label, value, id, hero }: { icon: ReactNode; label: string
 
 function LeadCard({ lead, onOpen }: { lead: Lead; onOpen: () => void }) {
   return (
-    <button
-      type="button"
-      onClick={onOpen}
-      data-testid={`card-lead-${lead.id}`}
-      aria-label={`Edit lead ${lead.name}, ${lead.stage}${lead.followUp ? ', needs follow up' : ''}`}
-      className={`w-full text-left rounded-xl bg-card border p-4 transition hover:-translate-y-0.5 hover:border-input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+    <div
+      className={`relative w-full text-left rounded-xl bg-card border p-4 transition hover:-translate-y-0.5 hover:border-input ${
         lead.followUp ? 'border-destructive/60' : 'border-border'
       }`}
       style={{ boxShadow: `inset 3px 0 0 ${STAGE_TINT[lead.stage]}` }}
     >
+      <button
+        type="button"
+        onClick={onOpen}
+        data-testid={`card-lead-${lead.id}`}
+        aria-label={`Edit lead ${lead.name}, ${lead.stage}${lead.followUp ? ', needs follow up' : ''}`}
+        className="absolute inset-0 cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      />
       <div className="flex items-start gap-2">
         <h4 className="font-display text-lg font-bold leading-tight flex-1">{lead.name}</h4>
         {lead.followUp && (
@@ -679,13 +683,14 @@ function LeadCard({ lead, onOpen }: { lead: Lead; onOpen: () => void }) {
         <span className="rounded-md bg-secondary px-2 py-1 font-medium">{lead.windows} windows</span>
         <span className="rounded-md bg-secondary px-2 py-1 font-medium">{lead.source}</span>
       </div>
-      <div className="mt-3 pt-3 border-t border-border/70 flex items-center justify-between">
+      <div className="mt-3 pt-3 border-t border-border/70 flex flex-wrap items-center justify-between gap-2">
         <span className="font-display text-xl font-bold text-primary tabular-nums">{money(lead.estimatedValue)}</span>
         <span className="flex items-center gap-1 font-mono text-xs text-muted-foreground">
           <Clock className="h-3.5 w-3.5" /> {lead.daysSinceCreated}d old
         </span>
+        <LeadReminder lead={lead} />
       </div>
-    </button>
+    </div>
   );
 }
 
