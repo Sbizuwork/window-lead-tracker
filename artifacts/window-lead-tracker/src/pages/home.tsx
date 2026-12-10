@@ -36,6 +36,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { useToast } from '@/hooks/use-toast';
 import { LeadReminder } from '@/components/lead-reminder';
+import { ScheduleView } from '@/components/schedule-view';
 import {
   AlertTriangle,
   CalendarDays,
@@ -450,7 +451,11 @@ export default function Home() {
                 </div>
               )}
             </section>
+
+            <ScheduleView jobs={data.jobs} />
           </>
+
+
         )}
       </main>
 
