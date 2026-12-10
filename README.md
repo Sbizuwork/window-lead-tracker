@@ -11,6 +11,7 @@ WindowWorks is a lightweight lead and job tracking system built for window repla
 - **Add/edit lead form** for capturing a new inquiry or updating an existing lead's details and stage.
 - **Won leads become jobs:** moving a lead to Won creates an install job.
 - **Jobs** track install date, crew, and status (Scheduled, In Progress, Completed, Invoiced, Paid).
+- **Schedule view** lists install jobs in date order, next install first, with undated jobs grouped at the bottom so they still get scheduled.
 - **Dashboard totals**, including open pipeline value and won this month.
 - **Data persists server-side**, so changes survive a reload.
 - **One-click reset of the demo data** from the UI restores the original sample records.
@@ -28,5 +29,4 @@ The app ships with fictional sample data (12 Twin Cities leads, 4 jobs) for demo
 ## Roadmap
 
 - Estimate PDF generator
-- Calendar view for installs
 - Crew schedule view
