@@ -2,6 +2,14 @@
 
 WindowWorks is a lightweight lead and job tracking system built for window replacement contractors — follow a homeowner from first inquiry to paid install without a spreadsheet.
 
+## Walkthrough: inquiry to install
+
+1. On the pipeline board, look for **Follow up!** on a new lead older than two days. That is the inquiry to handle first.
+2. Choose **Remind** to review a draft text or email. In the demo, stop before sending; the records are fictional.
+3. Move a sample lead to **Won**, then open **Jobs** to see the install record the app creates. Add a date and find it on **Schedule**.
+
+The prototype ships with 12 fictional leads and 4 jobs. There is no public shared demo; for a hosted version, use isolated demo data rather than sharing one editable database.
+
 ## What it does
 
 - **Pipeline board** with six stages: New Lead, Contacted, Estimate Scheduled, Estimate Sent, Won, and Lost.
@@ -20,9 +28,9 @@ WindowWorks is a lightweight lead and job tracking system built for window repla
 
 The app ships with fictional sample data (12 Twin Cities leads, 4 jobs) for demonstration. The sample data is resettable from the UI, so you can explore the pipeline and jobs, then restore the original demo records at any time.
 
-## Running it
+## Run in your own Replit workspace
 
-1. Open this project in Replit.
+1. Import the [GitHub repository](https://github.com/Sbizuwork/window-lead-tracker) through [Replit Import](https://replit.com/import) into a workspace you control.
 2. Press **Run**.
 3. The app serves the dashboard on the preview port — use the preview pane to open it.
 
